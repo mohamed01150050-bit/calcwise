@@ -342,3 +342,45 @@ document.addEventListener("keydown",e=>{
 });
 $("year").textContent=new Date().getFullYear();
 render();
+
+/* ---------- visitor statistics: Google Analytics loads only after consent ---------- */
+const GA_ID="G-GT3WG77Y8R";
+function getConsent(){try{return localStorage.getItem("consent")}catch(e){return null}}
+function loadAnalytics(){
+  window["ga-disable-"+GA_ID]=false;
+  if(window.gtag)return;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments)};
+  gtag("js",new Date());gtag("config",GA_ID);
+  const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);
+}
+function setConsent(value){
+  try{localStorage.setItem("consent",value)}catch(e){}
+  if(value==="yes")loadAnalytics();
+  else{
+    window["ga-disable-"+GA_ID]=true;
+    document.cookie.split(";").map(c=>c.split("=")[0].trim()).filter(n=>n.startsWith("_ga")).forEach(n=>{
+      ["",";domain="+location.hostname,";domain=."+location.hostname].forEach(d=>document.cookie=n+"=;max-age=0;path=/"+d)});
+  }
+  banner(false);
+}
+function banner(show){
+  let b=$("consent");
+  if(!show){if(b)b.remove();return}
+  if(!b){b=document.createElement("div");b.id="consent";document.body.appendChild(b)}
+  b.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;z-index:20;background:#0f2218;border:1px solid #4ade80;border-radius:14px;padding:14px;font-size:14px;text-align:center";
+  b.innerHTML=`<p style="margin:0 0 10px">${L("We use Google Analytics cookies to count visits, only if you agree.","بنستخدم كوكيز Google Analytics لعدّ الزيارات، بس لو وافقت.")} <a href="privacy.html" style="color:#4ade80">${L("Privacy","الخصوصية")}</a></p><div style="display:flex;gap:8px"><button class="calculate" data-v="yes">${L("Accept","موافق")}</button><button class="calculate" data-v="no">${L("Reject","رفض")}</button></div>`;
+  b.onclick=e=>{const v=e.target.dataset.v;if(v)setConsent(v)};
+}
+const choice=document.createElement("button");
+choice.type="button";choice.className="ghost";
+choice.onclick=()=>banner(true);
+document.querySelector("footer").appendChild(choice);
+function labels(){
+  choice.textContent=L("Cookie settings","إعدادات الكوكيز");
+  if($("consent"))banner(true);
+}
+$("lang").addEventListener("click",labels);
+labels();
+if(getConsent()==="yes")loadAnalytics();
+else if(getConsent()!=="no")banner(true);
