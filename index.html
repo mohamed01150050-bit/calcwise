@@ -189,7 +189,7 @@ footer a{color:var(--accent);text-decoration:none;margin:0 8px}
         <p>Calculate your age in years, months and days.</p>
         <span class="open">Open calculator →</span>
       </article>
-      <article class="card" data-category="daily" data-name="length converter">
+      <article class="card" data-category="daily" data-name="converter converter">
         <div class="emoji">📏</div><h3>Length Converter</h3>
         <p>Convert meters, kilometers and centimeters.</p>
         <span class="open">Open calculator →</span>
@@ -351,3 +351,18 @@ function calculate(){
     box.style.display="block";
   }catch(e){alert(e.message||"Something went wrong.")}
 }
+
+    document.querySelectorAll(".card").forEach(card=>{
+      const show=btn.dataset.category==="all"||card.dataset.category===btn.dataset.category;
+      card.style.display=show?"block":"none";
+      if(show)count++;
+    });
+    document.getElementById("search").value="";
+    document.getElementById("empty").style.display=count?"none":"block";
+  });
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+</script>
+</body>
+</html>
