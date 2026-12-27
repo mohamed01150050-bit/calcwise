@@ -4,305 +4,452 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="CalcWise offers free online calculators for math, finance, conversions and everyday calculations.">
-<meta name="theme-color" content="#101827">
-<title>CalcWise - Smart Online Calculators</title>
+<title>CalcWise - Free Online Calculators</title>
 <style>
-:root {
-  --bg:#0b1220;
-  --panel:#131e30;
-  --panel2:#19263a;
-  --text:#f3f6fc;
-  --muted:#9aabc1;
-  --accent:#48d6b0;
-  --line:#26364b;
+:root{
+  --bg:#0b1020;
+  --panel:#151d32;
+  --card:#19243c;
+  --line:#293650;
+  --accent:#6c8cff;
+  --text:#f4f6ff;
+  --muted:#9aa8c4;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;line-height:1.6;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
 header{
-  height:75px;border-bottom:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 7%;position:sticky;top:0;background:#0b1220ed;
-  backdrop-filter:blur(12px);z-index:5;
+  padding:28px 18px;
+  text-align:center;
+  background:#111a2e;
+  border-bottom:1px solid var(--line);
 }
-.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
-.logo span{color:var(--accent)}
-nav a{color:var(--muted);text-decoration:none;margin-left:24px;font-size:14px}
-nav a:hover{color:var(--accent)}
-.hero{text-align:center;padding:75px 20px 45px}
-.tag{
-  display:inline-block;border:1px solid #28594f;color:var(--accent);
-  background:#14332e;padding:6px 13px;border-radius:30px;font-size:12px;
-}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.15;margin:22px 0 15px}
-h1 span{color:var(--accent)}
-.hero p{color:var(--muted);max-width:570px;margin:0 auto 28px}
+header h1{margin:0;font-size:30px}
+header h1 span{color:var(--accent)}
+header p{color:var(--muted);margin:10px 0 0}
+main{max-width:1000px;margin:auto;padding:25px 16px}
 .search{
-  display:flex;max-width:570px;margin:auto;background:var(--panel);
-  border:1px solid var(--line);border-radius:12px;padding:6px;
+  width:100%;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel);
+  color:white;
+  font-size:16px;
+  margin-bottom:18px;
+  outline:none;
 }
-.search input{
-  flex:1;min-width:0;background:transparent;border:0;outline:0;
-  color:white;padding:12px;font-size:15px;
+.filters{
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding-bottom:18px;
 }
-.search button,.primary{
-  background:var(--accent);color:#09221d;border:0;border-radius:8px;
-  padding:12px 20px;font-weight:bold;cursor:pointer;
-}
-.stats{display:flex;justify-content:center;gap:45px;margin-top:35px;flex-wrap:wrap}
-.stat strong{display:block;color:var(--accent);font-size:22px}
-.stat small{color:var(--muted)}
-main{max-width:1120px;margin:auto;padding:20px 22px 65px}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin:35px 0 20px}
-.section-head h2{font-size:25px;margin:0}
-.section-head p{color:var(--muted);font-size:13px;margin:4px 0}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .filter{
-  border:1px solid var(--line);background:var(--panel);
-  color:var(--muted);padding:8px 15px;border-radius:25px;cursor:pointer;
+  background:var(--panel);
+  border:1px solid var(--line);
+  color:var(--muted);
+  padding:9px 16px;
+  border-radius:20px;
+  white-space:nowrap;
 }
-.filter.active,.filter:hover{background:#173a34;color:var(--accent);border-color:#286b5b}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.filter.active{
+  background:var(--accent);
+  color:white;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
 .card{
-  background:var(--panel);border:1px solid var(--line);border-radius:14px;
-  padding:21px;transition:.2s;cursor:pointer;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px;
+  cursor:pointer;
+  transition:.2s;
 }
-.card:hover{transform:translateY(-4px);border-color:#3e9c84;background:var(--panel2)}
-.card .emoji{font-size:26px}
-.card h3{font-size:17px;margin:12px 0 5px}
-.card p{color:var(--muted);font-size:13px;margin:0}
-.card .open{color:var(--accent);font-size:12px;margin-top:15px;display:block}
-.empty{color:var(--muted);text-align:center;padding:30px;display:none}
-.about{
-  margin-top:65px;padding:30px;background:var(--panel);
-  border:1px solid var(--line);border-radius:16px;text-align:center;
-}
-.about p{color:var(--muted);max-width:650px;margin:10px auto}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card .emoji{font-size:27px}
+.card h3{margin:13px 0 7px}
+.card p{color:var(--muted);font-size:14px;margin:0}
+#empty{display:none;color:var(--muted);text-align:center;padding:30px}
 footer{
-  border-top:1px solid var(--line);padding:28px 15px;text-align:center;
-  color:var(--muted);font-size:13px;
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  border-top:1px solid var(--line);
+  margin-top:35px;
 }
-footer a{color:var(--accent);text-decoration:none;margin:0 8px}
 .modal{
-  display:none;position:fixed;inset:0;background:#000b;
-  z-index:10;align-items:center;justify-content:center;padding:18px;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000b;
+  z-index:10;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
 }
 .modal.show{display:flex}
 .modal-box{
-  width:100%;max-width:430px;background:var(--panel);
-  border:1px solid var(--line);border-radius:16px;padding:24px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:23px;
+  width:100%;
+  max-width:430px;
+  max-height:90vh;
+  overflow-y:auto;
 }
-.modal-top{display:flex;justify-content:space-between;align-items:center}
-.modal-top h2{font-size:21px;margin:0}
-.close{background:none;color:white;border:0;font-size:27px;cursor:pointer}
-.fields{display:grid;gap:12px;margin:22px 0}
-.fields label{color:var(--muted);font-size:13px}
-.fields input{
-  width:100%;margin-top:5px;background:var(--bg);
-  border:1px solid var(--line);border-radius:8px;
-  padding:12px;color:white;font-size:16px;outline:none;
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
 }
-.fields input:focus{border-color:var(--accent)}
-.primary{width:100%;font-size:15px}
-.result{
-  display:none;margin-top:18px;padding:15px;border-radius:10px;
-  background:#173a34;color:var(--accent);text-align:center;
+.modal-head h2{font-size:21px;margin:0}
+.close{
+  background:none;
+  border:0;
+  color:white;
+  font-size:26px;
+  cursor:pointer;
 }
-.result strong{display:block;font-size:25px}
-@media(max-width:750px){
-  header{padding:0 5%}nav a{margin-left:12px;font-size:12px}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .hero{padding-top:55px}
+.fields label{
+  display:block;
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:14px;
 }
+.fields input,.fields select{
+  width:100%;
+  margin-top:6px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:12px;
+  color:white;
+  font-size:16px;
+  outline:none;
+}
+.fields input:focus,.fields select:focus{border-color:var(--accent)}
+.date-row{
+  display:grid;
+  grid-template-columns:1fr 1.4fr 1.4fr;
+  gap:8px;
+}
+.calculate{
+  width:100%;
+  padding:14px;
+  background:var(--accent);
+  color:white;
+  border:0;
+  border-radius:10px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:5px;
+}
+#result{
+  display:none;
+  margin-top:18px;
+  background:#202e4b;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:16px;
+  text-align:center;
+}
+#result small{display:block;color:var(--muted);margin-bottom:9px}
+#result strong{font-size:21px;overflow-wrap:anywhere}
 @media(max-width:450px){
-  nav a{margin-left:8px;font-size:11px}
-  .logo{font-size:21px}
-  .grid{grid-template-columns:1fr}
-  .stats{gap:22px}
+  header h1{font-size:26px}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card{padding:14px}
+  .card h3{font-size:15px}
+  .card p{font-size:12px}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">Calc<span>Wise</span>.</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#calculators">Calculators</a>
-    <a href="#about">About</a>
-  </nav>
+  <h1>Calc<span>Wise</span></h1>
+  <p>Simple and free online calculators</p>
 </header>
 
-<section class="hero" id="home">
-  <span class="tag">✦ SMART TOOLS. SIMPLE ANSWERS.</span>
-  <h1>Calculate smarter.<br><span>Live better.</span></h1>
-  <p>Free online calculators for everyday life. Fast, accurate and easy to use — all in one place.</p>
-  <div class="search">
-    <input id="search" type="search" placeholder="Search for a calculator...">
-    <button onclick="filterCards()">Search</button>
-  </div>
-  <div class="stats">
-    <div class="stat"><strong>Free</strong><small>Always accessible</small></div>
-    <div class="stat"><strong>Fast</strong><small>Instant results</small></div>
-    <div class="stat"><strong>Easy</strong><small>Simple tools</small></div>
-  </div>
-</section>
-
 <main>
-  <section id="calculators">
-    <div class="section-head">
-      <div><h2>Explore Calculators</h2>
-      <p>Choose a tool and get your answer instantly.</p></div>
-    </div>
-    <div class="filters">
-      <button class="filter active" data-category="all">All Tools</button>
-      <button class="filter" data-category="math">Math</button>
-      <button class="filter" data-category="finance">Finance</button>
-      <button class="filter" data-category="daily">Everyday</button>
-    </div>
-    <div class="grid" id="grid">
-      <article class="card" data-category="math" data-name="percentage calculator">
-        <div class="emoji">％</div><h3>Percentage Calculator</h3>
-        <p>Calculate percentages quickly and easily.</p>
-        <span class="open">Open calculator →</span>
-      </article>
-      <article class="card" data-category="finance" data-name="discount calculator">
-        <div class="emoji">🏷️</div><h3>Discount Calculator</h3>
-        <p>Find sale prices and savings instantly.</p>
-        <span class="open">Open calculator →</span>
-      </article>
-      <article class="card" data-category="finance" data-name="tip calculator">
-        <div class="emoji">💵</div><h3>Tip Calculator</h3>
-        <p>Calculate tips and split the bill.</p>
-        <span class="open">Open calculator →</span>
-      </article>
-      <article class="card" data-category="math" data-name="average calculator">
-        <div class="emoji">📊</div><h3>Average Calculator</h3>
-        <p>Find the average of any set of numbers.</p>
-        <span class="open">Open calculator →</span>
-      </article>
-      <article class="card" data-category="daily" data-name="age calculator">
-        <div class="emoji">🎂</div><h3>Age Calculator</h3>
-        <p>Calculate your age in years, months and days.</p>
-        <span class="open">Open calculator →</span>
-      </article>
-      <article class="card" data-category="daily" data-name="converter converter">
-        <div class="emoji">📏</div><h3>Length Converter</h3>
-        <p>Convert meters, kilometers and centimeters.</p>
-        <span class="open">Open calculator →</span>
-      </article>
-    </div>
-    <div class="empty" id="empty">No calculators found. Try another search.</div>
-  </section>
+  <input class="search" id="search" placeholder="Search for a calculator...">
 
-  <section class="about" id="about">
-    <h2>Why CalcWise?</h2>
-    <p>We believe calculations should be simple. CalcWise brings useful tools together in one clean, accessible experience. No complicated steps — just smart answers.</p>
-  </section>
+  <div class="filters">
+    <button class="filter active" data-category="all">All</button>
+    <button class="filter" data-category="math">Math</button>
+    <button class="filter" data-category="finance">Finance</button>
+    <button class="filter" data-category="utility">Utility</button>
+  </div>
+
+  <div class="grid">
+    <div class="card" data-name="percentage calculator" data-category="math">
+      <div class="emoji">📊</div>
+      <h3>Percentage Calculator</h3>
+      <p>Calculate percentages easily.</p>
+    </div>
+
+    <div class="card" data-name="discount calculator" data-category="finance">
+      <div class="emoji">🏷️</div>
+      <h3>Discount Calculator</h3>
+      <p>Calculate discounts and savings.</p>
+    </div>
+
+    <div class="card" data-name="tip calculator" data-category="finance">
+      <div class="emoji">💵</div>
+      <h3>Tip Calculator</h3>
+      <p>Split bills and calculate tips.</p>
+    </div>
+
+    <div class="card" data-name="average calculator" data-category="math">
+      <div class="emoji">📈</div>
+      <h3>Average Calculator</h3>
+      <p>Find the average of numbers.</p>
+    </div>
+
+    <div class="card" data-name="age calculator" data-category="utility">
+      <div class="emoji">🎂</div>
+      <h3>Age Calculator</h3>
+      <p>Calculate your exact age.</p>
+    </div>
+
+    <div class="card" data-name="length converter" data-category="utility">
+      <div class="emoji">📏</div>
+      <h3>Length Converter</h3>
+      <p>Convert between length units.</p>
+    </div>
+  </div>
+
+  <div id="empty">No calculators found.</div>
 </main>
 
 <footer>
-  <div class="logo">Calc<span>Wise.</span></div>
-  <p>Making everyday calculations easier.</p>
-  <a href="#home">Home</a>
-  <a href="#calculators">Calculators</a>
-  <a href="#about">About</a>
-  <p>© <span id="year"></span> CalcWise. All rights reserved.</p>
+  © <span id="year"></span> CalcWise. All rights reserved.
 </footer>
 
 <div class="modal" id="modal">
   <div class="modal-box">
-    <div class="modal-top">
-      <h2 id="modalTitle">Calculator</h2>
+    <div class="modal-head">
+      <h2 id="modalTitle"></h2>
       <button class="close" onclick="closeModal()">×</button>
     </div>
     <div class="fields" id="fields"></div>
-    <button class="primary" onclick="calculate()">Calculate</button>
-    <div class="result" id="result"></div>
+    <button class="calculate" onclick="calculate()">Calculate</button>
+    <div id="result"></div>
   </div>
 </div>
 
 <script>
-const tools = {
+const modal=document.getElementById("modal");
+
+const tools={
   percentage:{
     title:"Percentage Calculator",
-    fields:[["value","What is the value?","number"],["percent","Percentage (%)","number"]],
-    run:v=>`${(v[0]*v[1]/100).toFixed(2)}`
+    fields:[
+      ["percent","Percentage (%)","number"],
+      ["number","Number","number"]
+    ],
+    run:v=>`${v[0]}% of ${v[1]} = ${(v[0]*v[1]/100).toFixed(2)}`
   },
+
   discount:{
     title:"Discount Calculator",
-    fields:[["value","Original price","number"],["percent","Discount (%)","number"]],
-    run:v=>`Final price: ${(v[0]*(1-v[1]/100)).toFixed(2)} | You save: ${(v[0]*v[1]/100).toFixed(2)}`
+    fields:[
+      ["price","Original price","number"],
+      ["discount","Discount (%)","number"]
+    ],
+    run:v=>{
+      if(v[1]>100)throw Error("Discount cannot exceed 100%.");
+      const saved=v[0]*v[1]/100;
+      return `Final price: ${(v[0]-saved).toFixed(2)} | You save: ${saved.toFixed(2)}`;
+    }
   },
+
   tip:{
     title:"Tip Calculator",
-    fields:[["value","Bill amount","number"],["percent","Tip (%)","number"],["people","Number of people","number"]],
-    run:v=>`Each person pays: ${((v[0]*(1+v[1]/100))/Math.max(1,v[2])).toFixed(2)}`
+    fields:[
+      ["bill","Bill amount","number"],
+      ["tip","Tip percentage (%)","number"],
+      ["people","Number of people","number"]
+    ],
+    run:v=>{
+      if(v[2]<1)throw Error("Number of people must be at least 1.");
+      const total=v[0]*(1+v[1]/100);
+      return `Total: ${total.toFixed(2)} | Each person pays: ${(total/v[2]).toFixed(2)}`;
+    }
   },
+
   average:{
     title:"Average Calculator",
-    fields:[["numbers","Enter numbers separated by commas","text"]],
+    fields:[
+      ["numbers","Numbers separated by commas","text"]
+    ],
     run:v=>{
       const nums=v[0].split(",").map(x=>Number(x.trim()));
-      if(!nums.length||nums.some(x=>!Number.isFinite(x)))throw Error("Enter valid numbers separated by commas.");
-      return (nums.reduce((a,b)=>a+b,0)/nums.length).toFixed(2);
+      if(nums.some(x=>!Number.isFinite(x)))throw Error("Enter valid numbers separated by commas.");
+      return `Average: ${(nums.reduce((a,b)=>a+b,0)/nums.length).toFixed(2)}`;
     }
   },
+
   age:{
     title:"Age Calculator",
-    fields:[["birth","Your date of birth","date"]],
+    fields:[
+      ["birth","Date of birth","age"]
+    ],
     run:v=>{
-      const d=new Date(v[0]+"T00:00:00");
+      const day=Number(v[0]);
+      const month=Number(v[1]);
+      const year=Number(v[2]);
+
+      const birth=new Date(year,month-1,day);
       const now=new Date();
-      if(!v[0]||d>now)throw Error("Enter a valid date in the past.");
-      let y=now.getFullYear()-d.getFullYear();
-      let m=now.getMonth()-d.getMonth();
-      let day=now.getDate()-d.getDate();
-      if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
-      if(m<0){y--;m+=12;}
-      return `${y} years, ${m} months, ${day} days`;
+
+      if(
+        birth.getFullYear()!==year ||
+        birth.getMonth()!==month-1 ||
+        birth.getDate()!==day ||
+        birth>now
+      )throw Error("Please enter a valid date in the past.");
+
+      let y=now.getFullYear()-year;
+      let m=now.getMonth()-(month-1);
+      let d=now.getDate()-day;
+
+      if(d<0){
+        m--;
+        d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();
+      }
+      if(m<0){
+        y--;
+        m+=12;
+      }
+
+      return `${y} years, ${m} months, ${d} days`;
     }
   },
-  length:{
+
+  converter:{
     title:"Length Converter",
-    fields:[["value","Length in meters","number"]],
-    run:v=>`${v[0]} meters = ${(v[0]*100).toFixed(2)} cm = ${(v[0]/1000).toFixed(4)} km`
+    fields:[
+      ["value","Value","number"],
+      ["from","From unit","select"],
+      ["to","To unit","select"]
+    ],
+    run:v=>{
+      const units={
+        mm:0.001,
+        cm:0.01,
+        m:1,
+        km:1000,
+        inch:0.0254,
+        foot:0.3048,
+        yard:0.9144,
+        mile:1609.344
+      };
+      const result=v[0]*units[v[1]]/units[v[2]];
+      return `${result.toFixed(6)} ${v[2]}`;
+    }
   }
 };
-let current="";
-const modal=document.getElementById("modal");
+
 function openModal(key){
-  current=key;
   const t=tools[key];
   document.getElementById("modalTitle").textContent=t.title;
   document.getElementById("result").style.display="none";
-  document.getElementById("fields").innerHTML=t.fields.map(f=>
-    `<label>${f[1]}<input id="${f[0]}" type="${f[2]}" ${f[2]==="number"?'step="any"':''} placeholder="${f[2]==="text"?"e.g. 10, 20, 30":""}"></label>`
-  ).join("");
+
+  document.getElementById("fields").innerHTML=t.fields.map(f=>{
+    if(f[2]==="age"){
+      const currentYear=new Date().getFullYear();
+      let days="";
+      for(let i=1;i<=31;i++)days+=`<option value="${i}">${i}</option>`;
+
+      let months="";
+      const monthNames=[
+        "January","February","March","April","May","June",
+        "July","August","September","October","November","December"
+      ];
+      monthNames.forEach((name,i)=>{
+        months+=`<option value="${i+1}">${name}</option>`;
+      });
+
+      let years="";
+      for(let i=currentYear;i>=1900;i--){
+        years+=`<option value="${i}">${i}</option>`;
+      }
+
+      return `
+        <label>Date of birth</label>
+        <div class="date-row">
+          <select id="birthDay"><option value="">Day</option>${days}</select>
+          <select id="birthMonth"><option value="">Month</option>${months}</select>
+          <select id="birthYear"><option value="">Year</option>${years}</select>
+        </div>`;
+    }
+
+    if(f[2]==="select"){
+      const options=f[0]==="from" || f[0]==="to"
+        ? ["mm","cm","m","km","inch","foot","yard","mile"]
+        : [];
+      return `<label>${f[1]}<select id="${f[0]}">${options.map(x=>`<option value="${x}">${x}</option>`).join("")}</select></label>`;
+    }
+
+    return `<label>${f[1]}<input id="${f[0]}" type="${f[2]}" ${f[2]==="number"?'step="any" min="0"':""} placeholder="${f[2]==="text"?"e.g. 10, 20, 30":""}"></label>`;
+  }).join("");
+
+  modal.dataset.current=key;
   modal.classList.add("show");
 }
-function closeModal(){modal.classList.remove("show")}
+
+function closeModal(){
+  modal.classList.remove("show");
+}
+
 function calculate(){
   try{
-    const vals=tools[current].fields.map(f=>{
-      const el=document.getElementById(f[0]);
-      if(!el.value.trim())throw Error("Please fill in all fields.");
-      if(f[2]==="number"){
-        const n=Number(el.value);
-        if(!Number.isFinite(n)||n<0)throw Error("Enter a valid non-negative number.");
-        return n;
-      }
-      return el.value;
-    });
-    const answer=tools[current].run(vals);
+    const key=modal.dataset.current;
+    const t=tools[key];
+    let vals;
+
+    if(key==="age"){
+      vals=[
+        document.getElementById("birthDay").value,
+        document.getElementById("birthMonth").value,
+        document.getElementById("birthYear").value
+      ];
+      if(vals.some(x=>!x))throw Error("Please select day, month and year.");
+    }else{
+      vals=t.fields.map(f=>{
+        const el=document.getElementById(f[0]);
+        if(!el.value.trim())throw Error("Please fill in all fields.");
+        if(f[2]==="number"){
+          const n=Number(el.value);
+          if(!Number.isFinite(n)||n<0)throw Error("Enter a valid non-negative number.");
+          return n;
+        }
+        return el.value;
+      });
+    }
+
+    const answer=t.run(vals);
     const box=document.getElementById("result");
     box.innerHTML=`<small>Your result</small><strong>${answer}</strong>`;
     box.style.display="block";
-  }catch(e){alert(e.message||"Something went wrong.")}
+  }catch(e){
+    alert(e.message||"Something went wrong.");
+  }
 }
+
 document.querySelectorAll(".card").forEach(card=>{
   card.addEventListener("click",()=>{
     const name=card.dataset.name;
@@ -310,6 +457,7 @@ document.querySelectorAll(".card").forEach(card=>{
     if(key)openModal(key);
   });
 });
+
 function filterCards(){
   const q=document.getElementById("search").value.toLowerCase().trim();
   let count=0;
@@ -320,23 +468,31 @@ function filterCards(){
   });
   document.getElementById("empty").style.display=count?"none":"block";
 }
+
 document.getElementById("search").addEventListener("input",filterCards);
+
 document.querySelectorAll(".filter").forEach(btn=>{
   btn.addEventListener("click",()=>{
     document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
     btn.classList.add("active");
+
     let count=0;
     document.querySelectorAll(".card").forEach(card=>{
       const show=btn.dataset.category==="all"||card.dataset.category===btn.dataset.category;
       card.style.display=show?"block":"none";
       if(show)count++;
     });
+
     document.getElementById("search").value="";
     document.getElementById("empty").style.display=count?"none":"block";
   });
 });
+
 document.getElementById("year").textContent=new Date().getFullYear();
-modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+
+modal.addEventListener("click",e=>{
+  if(e.target===modal)closeModal();
+});
 </script>
 </body>
 </html>
