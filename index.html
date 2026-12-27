@@ -191,6 +191,14 @@ button,input,select{font-family:inherit}
 #result strong{display:block;margin:5px 0;font-size:19px}
 .actions{display:flex;gap:8px;margin-top:12px}.actions button{margin:0}
 .note{font-size:12px;color:var(--muted);margin:12px 0 0}
+article{line-height:1.8;font-size:14px;margin-top:16px}a{color:var(--accent)}footer a{margin:0 8px}
+html[lang="en"] [data-l="ar"],html[lang="ar"] [data-l="en"]{display:none}
+.fields #display{font-size:28px;text-align:right;margin:0 0 10px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.keys button{padding:15px 0;font-size:20px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.keys button[data-k="="]{grid-column:span 2;background:var(--accent)}
+.keys.sci{gap:6px}.keys.sci button{padding:10px 0;font-size:16px}
+.keys.sci button[data-k="="]{grid-column:span 2}
 </style>
 </head>
 <body>
@@ -205,7 +213,7 @@ button,input,select{font-family:inherit}
   <div class="grid" id="grid"></div>
   <div id="empty"></div>
 </main>
-<footer>© <span id="year"></span> CalcWise. <span id="rights"></span></footer>
+<footer><p id="pages"></p>© <span id="year"></span> CalcWise. <span id="rights"></span></footer>
 <div class="modal" id="modal">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-head"><h2 id="modalTitle"></h2><button class="close" id="close">×</button></div>
@@ -215,8 +223,27 @@ button,input,select{font-family:inherit}
     </form>
     <div id="error" role="alert"></div>
     <div id="result" aria-live="polite"></div>
+    <div id="info"></div>
   </div>
 </div>
+<template id="info-percentage"><article><div data-l="en"><p>To find a percentage of a number, multiply the number by the percentage, then divide by 100.</p><p>Example: 15% of 200 is 200 × 15 ÷ 100 = 30.</p></div><div data-l="ar"><p>علشان تجيب نسبة من رقم، اضرب الرقم في النسبة واقسم على 100.</p><p>مثال: 15% من 200 يعني 200 × 15 ÷ 100 = 30.</p></div></article></template>
+<template id="info-discount"><article><div data-l="en"><p>The saving is the price multiplied by the discount and divided by 100. Subtract it from the price to get what you pay.</p><p>Example: 20% off 100 saves 20, so you pay 80.</p></div><div data-l="ar"><p>التوفير هو السعر × نسبة الخصم ÷ 100، ولما تطرحه من السعر يطلع اللي هتدفعه.</p><p>مثال: خصم 20% على 100 يوفر 20، وتدفع 80.</p></div></article></template>
+<template id="info-tip"><article><div data-l="en"><p>The tip is added to the bill, then the total is split equally between the people.</p><p>Example: a 100 bill with a 10% tip is 110. Two people pay 55 each.</p></div><div data-l="ar"><p>البقشيش بيتضاف على الفاتورة، وبعدين الإجمالي يتقسم بالتساوي.</p><p>مثال: فاتورة 100 وبقشيش 10% تبقى 110، وكل واحد من اتنين يدفع 55.</p></div></article></template>
+<template id="info-loan"><article><div data-l="en"><p>With a reducing balance, interest is charged only on what you still owe. With a flat rate, it is charged on the full amount for the whole period, so you pay more at the same rate.</p><p>Example: 100000 at 12% for 12 months is about 8884.88 a month (reducing) or 9333.33 (flat).</p></div><div data-l="ar"><p>في الفايدة المتناقصة بتتحسب على المبلغ اللي لسه عليك بس. في الثابتة بتتحسب على المبلغ كله طول المدة، فبتدفع أكتر بنفس النسبة.</p><p>مثال: 100000 بفايدة 12% على 12 شهر قسطها حوالي 8884.88 متناقصة، أو 9333.33 ثابتة.</p></div></article></template>
+<template id="info-zakat"><article><div data-l="en"><p>This follows Egypt's Dar al-Ifta: the nisab is the value of 85 grams of 21 karat gold. If your savings after debts reach it and a lunar year has passed, zakat is 2.5%.</p><p>Source: <a href="https://www.dar-alifta.org/ar/fatwa/details/11653/">Dar al-Ifta</a>.</p></div><div data-l="ar"><p>الحساب على فتوى دار الإفتاء المصرية: النصاب قيمة 85 جرام ذهب عيار 21. لو مالك بعد خصم الديون وصله ومر عليه سنة هجرية، الزكاة 2.5%.</p><p>المصدر: <a href="https://www.dar-alifta.org/ar/fatwa/details/11653/">دار الإفتاء المصرية</a>.</p></div></article></template>
+<template id="info-average"><article><div data-l="en"><p>The average is the sum of the numbers divided by how many there are.</p><p>Example: the average of 10, 20 and 30 is 60 ÷ 3 = 20.</p></div><div data-l="ar"><p>المتوسط هو مجموع الأرقام مقسوم على عددها.</p><p>مثال: متوسط 10 و20 و30 هو 60 ÷ 3 = 20.</p></div></article></template>
+<template id="info-gpa"><article><div data-l="en"><p>Each grade's points are multiplied by the course hours. The sum is divided by the total hours.</p><p>Example: an A (4) and a B (3), 3 hours each, give 3.5. Check your university's own point scale.</p></div><div data-l="ar"><p>نقاط كل تقدير بتتضرب في ساعات المادة، والمجموع يتقسم على إجمالي الساعات.</p><p>مثال: A (4) و B (3) كل واحدة 3 ساعات يطلع 3.5. راجع نظام النقاط في جامعتك.</p></div></article></template>
+<template id="info-bmi"><article><div data-l="en"><p>BMI is weight in kilograms divided by height in meters squared. For adults, 18.5 to under 25 is the healthy range.</p><p>Example: 70 kg at 175 cm gives 22.9. BMI does not separate muscle from fat.</p></div><div data-l="ar"><p>المؤشر هو الوزن بالكيلو مقسوم على مربع الطول بالمتر. للبالغين، من 18.5 لأقل من 25 هو الطبيعي.</p><p>مثال: 70 كجم وطول 175 سم يطلع 22.9. المؤشر ما بيفرقش بين العضل والدهون.</p></div></article></template>
+<template id="info-age"><article><div data-l="en"><p>Pick your day and month, type your birth year, and get your age in years, months and days up to today.</p></div><div data-l="ar"><p>اختار اليوم والشهر واكتب سنة ميلادك، يطلعلك عمرك بالسنين والشهور والأيام لحد النهارده.</p></div></article></template>
+<template id="info-datediff"><article><div data-l="en"><p>Find the time between two dates, both as years, months and days and as a total number of days. The order of the dates does not matter.</p></div><div data-l="ar"><p>احسب المدة بين تاريخين بالسنين والشهور والأيام، وكمان إجمالي الأيام. ترتيب التاريخين مش مهم.</p></div></article></template>
+<template id="info-hijri"><article><div data-l="en"><p>Converts between Gregorian and Hijri dates using the Umm al-Qura calendar. The official moon sighting in your country may differ by a day.</p><p>Example: 18 February 2026 is 1 Ramadan 1447 in Umm al-Qura.</p></div><div data-l="ar"><p>التحويل بين الميلادي والهجري حسب تقويم أم القرى، ورؤية الهلال الرسمية في بلدك ممكن تختلف يوم.</p><p>مثال: 18 فبراير 2026 يوافق 1 رمضان 1447 في أم القرى.</p></div></article></template>
+<template id="info-length"><article><div data-l="en"><p>Convert between metric and imperial lengths. 1 inch is 2.54 cm and 1 mile is 1.609344 km.</p></div><div data-l="ar"><p>حوّل بين وحدات الطول. البوصة 2.54 سم، والميل 1.609344 كيلومتر.</p></div></article></template>
+<template id="info-weight"><article><div data-l="en"><p>Convert between grams, kilograms, tons, pounds and ounces. 1 pound is about 453.59 grams.</p></div><div data-l="ar"><p>حوّل بين الجرام والكيلو والطن والرطل الإنجليزي والأونصة. الرطل الإنجليزي حوالي 453.59 جرام.</p></div></article></template>
+<template id="info-area"><article><div data-l="en"><p>Includes Egyptian land units. 1 feddan is about 4200.83 square meters and equals 24 qirats.</p></div><div data-l="ar"><p>فيه وحدات الأراضي المصرية. الفدان حوالي 4200.83 متر مربع، ويساوي 24 قيراط.</p></div></article></template>
+<template id="info-temp"><article><div data-l="en"><p>To go from Celsius to Fahrenheit, multiply by 9/5 and add 32. Kelvin is Celsius plus 273.15.</p></div><div data-l="ar"><p>من مئوي لفهرنهايت اضرب في 9/5 وزوّد 32. والكلفن هو المئوي + 273.15.</p></div></article></template>
+<template id="info-about"><article><div data-l="en"><p>CalcWise is a set of free calculators for everyday math, money, dates and units, in English and Arabic.</p><p>No account is needed. Results are estimates, so check important financial, health or religious decisions with a specialist.</p></div><div data-l="ar"><p>CalcWise مجموعة حاسبات مجانية للحساب اليومي والفلوس والتواريخ والوحدات، بالعربي والإنجليزي.</p><p>مش محتاج تعمل حساب. النتايج تقديرية، فراجع متخصص في القرارات المالية أو الصحية أو الدينية المهمة.</p></div></article></template>
+<template id="info-privacy"><article><div data-l="en"><p>The numbers and dates you enter are calculated in your browser. CalcWise does not send or store them.</p><p>Your language choice is saved in your browser (local storage). You can remove it by clearing site data.</p><p>The site is hosted on GitHub Pages, which may log technical data such as IP addresses. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p><p>CalcWise currently shows no ads and uses no analytics. This page will be updated before that changes.</p></div><div data-l="ar"><p>الأرقام والتواريخ اللي بتكتبها بتتحسب جوه المتصفح بتاعك، والموقع ما بيبعتهاش ولا بيحفظها.</p><p>اختيار اللغة بيتحفظ في متصفحك، وتقدر تمسحه من بيانات الموقع.</p><p>الموقع مستضاف على GitHub Pages، واللي ممكن تسجّل بيانات تقنية زي عنوان IP. راجع <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">سياسة خصوصية GitHub</a>.</p><p>الموقع حالياً مفيهوش إعلانات ولا أدوات تحليل، والصفحة دي هتتحدث قبل ما ده يتغير.</p></div></article></template>
+<template id="info-contact"><article><div data-l="en"><p>Found a mistake or want a new calculator? Open a message on <a href="https://github.com/mohamed01150050-bit/calcwise/issues">GitHub</a> (a GitHub account is needed).</p></div><div data-l="ar"><p>لقيت غلطة أو عاوز حاسبة جديدة؟ ابعتلنا على <a href="https://github.com/mohamed01150050-bit/calcwise/issues">GitHub</a> (محتاج حساب GitHub).</p></div></article></template>
 <script>
 const $=id=>document.getElementById(id);
 let lang="en", category="all", current=null;
@@ -308,7 +335,90 @@ function courseRow(){
 }
 
 /* ---------- calculators ---------- */
+function evaluate(text){
+  const t=text.match(/\d+\.?\d*|\.\d+|[-+×÷%]/g)||[];let i=0;
+  const bad=()=>fail("Check the expression.","راجع العملية.");
+  const factor=()=>{
+    if(t[i]==="-"){i++;return -factor()}
+    let n=Number(t[i++]);if(!Number.isFinite(n))bad();
+    while(t[i]==="%"){i++;n/=100}
+    return n;
+  };
+  const term=()=>{let n=factor();while(t[i]==="×"||t[i]==="÷"){
+    const op=t[i++],m=factor();if(op==="÷"&&!m)fail("You cannot divide by zero.","ماينفعش تقسم على صفر.");
+    n=op==="×"?n*m:n/m}return n};
+  let n=term();while(t[i]==="+"||t[i]==="-"){const op=t[i++],m=term();n=op==="+"?n+m:n-m}
+  if(i<t.length||!Number.isFinite(n))bad();
+  return String(Number(n.toPrecision(12)));
+}
+function press(k){
+  const d=$("display");clearOutput();
+  if(k==="C")d.value="";
+  else if(k==="⌫")d.value=d.value.slice(0,-1);
+  else if(k==="="){
+    try{d.value=evaluate(d.value)}
+    catch(e){$("error").textContent=e.message;$("error").style.display="block"}
+  }else d.value+=k;
+}
+
+let degrees=true;
+function science(text){
+  const t=text.match(/asin|acos|atan|sin|cos|tan|log|ln|\d+\.?\d*|\.\d+|[-+×÷^()!%π√e]/g)||[];let i=0;
+  const bad=()=>fail("Check the expression.","راجع العملية.");
+  if(t.join("")!==text)bad();
+  const rad=x=>degrees?x*Math.PI/180:x, deg=x=>degrees?x*180/Math.PI:x;
+  const clean=x=>Math.abs(x)<1e-12?0:x;
+  const F={sin:x=>clean(Math.sin(rad(x))),cos:x=>clean(Math.cos(rad(x))),
+    tan:x=>Math.abs(Math.cos(rad(x)))<1e-12?NaN:clean(Math.tan(rad(x))),
+    asin:x=>deg(Math.asin(x)),acos:x=>deg(Math.acos(x)),atan:x=>deg(Math.atan(x)),log:Math.log10,ln:Math.log,"√":Math.sqrt};
+  const atom=()=>{
+    const k=t[i++];
+    if(k==="("){const n=sum();if(t[i]===")")i++;else if(i<t.length)bad();return n}
+    if(Object.hasOwn(F,k))return F[k](power());
+    if(k==="π")return Math.PI;
+    if(k==="e")return Math.E;
+    if(!/^[\d.]/.test(k||""))bad();
+    return Number(k);
+  };
+  const postfix=()=>{let n=atom();while(t[i]==="!"||t[i]==="%"){
+    if(t[i++]==="%")n/=100;
+    else{if(!Number.isInteger(n)||n<0||n>170)bad();let r=1;for(let j=2;j<=n;j++)r*=j;n=r}}return n};
+  const power=()=>{
+    if(t[i]==="-"){i++;return -power()}
+    const n=postfix();if(t[i]!=="^")return n;i++;return Math.pow(n,power())};
+  const term=()=>{let n=power();while(i<t.length&&!["+","-",")"].includes(t[i])){
+    const op=t[i]==="×"||t[i]==="÷"?t[i++]:"×";
+    if(/^[\d.]/.test(t[i]||"")&&/^[\d.]/.test(t[i-1]||""))bad();
+    const m=power();if(op==="÷"&&!m)fail("You cannot divide by zero.","ماينفعش تقسم على صفر.");
+    n=op==="×"?n*m:n/m}return n};
+  const sum=()=>{let n=term();while(t[i]==="+"||t[i]==="-"){const op=t[i++],m=term();n=op==="+"?n+m:n-m}return n};
+  const n=sum();
+  if(i<t.length)bad();
+  if(!Number.isFinite(n))fail("Math error.","خطأ رياضي.");
+  /* plain digits, so the result can be used in the next step */
+  const out=Number(n.toPrecision(12));
+  return Math.abs(out)>=1e21||(out&&Math.abs(out)<1e-6)?out.toExponential().replace(/e\+?(-?)(\d+)/,"×10^$1$2"):String(out);
+}
+const SCI=["sin","cos","tan","^","asin","acos","atan","√","log","ln","π","e","(",")","!","%","C","⌫","mode","÷","7","8","9","×","4","5","6","-","1","2","3","+","0",".","="];
+function pressSci(k,button){
+  const d=$("display");clearOutput();
+  if(k==="mode"){degrees=!degrees;button.textContent=degrees?"DEG":"RAD"}
+  else if(k==="C")d.value="";
+  else if(k==="⌫")d.value=d.value.replace(/(asin\(|acos\(|atan\(|sin\(|cos\(|tan\(|log\(|ln\(|√\(|.)$/,"");
+  else if(k==="="){
+    try{d.value=science(d.value)}
+    catch(e){$("error").textContent=e.message;$("error").style.display="block"}
+  }else d.value+=/^(a?sin|a?cos|a?tan|log|ln|√)$/.test(k)?k+"(":k;
+  d.scrollLeft=d.scrollWidth;
+}
+
 const tools={
+  basic:{cat:"math",icon:"🧮",name:["Calculator","الآلة الحاسبة"],desc:["Add, subtract, multiply, divide.","جمع وطرح وضرب وقسمة."],
+    form:()=>`<input id="display" readonly dir="ltr" aria-label="${L("Display","الشاشة")}" placeholder="0"><div class="keys" dir="ltr">${["C","⌫","%","÷","7","8","9","×","4","5","6","-","1","2","3","+","0",".","="].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join("")}</div>`,
+    run:()=>[evaluate($("display").value)]},
+  scientific:{cat:"math",icon:"🔬",name:["Scientific Calculator","الآلة الحاسبة العلمية"],desc:["Trigonometry, logs, powers.","دوال مثلثية ولوغاريتمات وأسس."],
+    form:()=>`<input id="display" readonly dir="ltr" aria-label="${L("Display","الشاشة")}" placeholder="0"><div class="keys sci" dir="ltr">${SCI.map(k=>`<button type="button" data-k="${k}">${k==="mode"?(degrees?"DEG":"RAD"):k}</button>`).join("")}</div>`,
+    run:()=>[science($("display").value)]},
   percentage:{cat:"math",icon:"📊",name:["Percentage Calculator","حاسبة النسبة المئوية"],desc:["Calculate percentages easily.","احسب النسبة بسهولة."],
     form:()=>field("p","Percentage (%)","النسبة (%)")+field("n","Number","الرقم"),
     run:()=>{const p=num("p"),n=num("n");return [L(`${p}% of ${n} = ${fmt(p*n/100)}`,`${p}% من ${n} = ${fmt(p*n/100)}`)]}},
@@ -329,6 +439,12 @@ const tools={
       const pay=text("type")==="flat"?a*(1+r*n)/n:(r?a*r/(1-Math.pow(1+r,-n)):a/n);
       return [L("Monthly payment: ","القسط الشهري: ")+fmt(pay),L("Total paid: ","إجمالي المدفوع: ")+fmt(pay*n),L("Total interest: ","إجمالي الفايدة: ")+fmt(pay*n-a)]},
     note:["Estimate only. Bank fees are not included.","الرقم تقريبي، ومش شامل المصاريف الإدارية."]},
+  zakat:{cat:"finance",icon:"🕌",name:["Zakat Calculator","حاسبة الزكاة"],desc:["Zakat on savings and gold value.","زكاة المال المدخر."],
+    form:()=>field("gold","Price of 1 gram of 21k gold today","سعر جرام الذهب عيار 21 النهارده")+field("money","Savings held for a lunar year","المال اللي مر عليه سنة هجرية")+field("debt","Debts to deduct (write 0 if none)","الديون اللي عليك (اكتب 0 لو مفيش)"),
+    run:()=>{const g=num("gold"),m=num("money"),d=num("debt");if(!g)fail("Enter the gold price.","اكتب سعر الذهب.");
+      const nisab=85*g,net=Math.max(0,m-d),first=L("Nisab (85 g of 21k): ","النصاب (85 جرام عيار 21): ")+fmt(nisab);
+      return net>=nisab?[L("Zakat due: ","الزكاة الواجبة: ")+fmt(net*.025),first]:[L("No zakat: below the nisab","مفيش زكاة: المبلغ أقل من النصاب"),first]},
+    note:["An estimate for money only. Ask a scholar about your case.","تقدير لزكاة المال بس. لو حالتك فيها تفاصيل اسأل دار الإفتاء."]},
   average:{cat:"math",icon:"📈",name:["Average Calculator","حاسبة المتوسط"],desc:["Find the average of numbers.","متوسط مجموعة أرقام."],
     form:()=>field("list","Numbers separated by commas","الأرقام وبينها فاصلة","text","10, 20, 30"),
     run:()=>{const items=text("list").split(",").map(x=>x.trim()), n=items.map(Number);
@@ -391,6 +507,8 @@ const tools={
 };
 
 /* ---------- page ---------- */
+const PAGES={about:["About","من نحن"],privacy:["Privacy Policy","الخصوصية"],contact:["Contact","تواصل"]};
+const info=k=>$("info").replaceChildren($("info-"+k).content.cloneNode(true));
 const CATS={all:["All","الكل"],math:["Math","رياضيات"],finance:["Finance","فلوس"],utility:["Utility","أدوات"]};
 function filterCards(){
   const q=$("search").value.toLowerCase().trim();let count=0;
@@ -412,22 +530,29 @@ function render(){
   $("close").setAttribute("aria-label",L("Close","اقفل"));
   $("filters").innerHTML=Object.entries(CATS).map(([k,n])=>`<button class="filter ${k===category?"active":""}" data-category="${k}">${L(...n)}</button>`).join("");
   $("grid").innerHTML=Object.entries(tools).map(([k,t])=>`<button class="card" data-key="${k}"><div class="emoji">${t.icon}</div><h3>${L(...t.name)}</h3><p>${L(...t.desc)}</p></button>`).join("");
+  $("pages").innerHTML=Object.entries(PAGES).map(([k,n])=>`<a href="#${k}">${L(...n)}</a>`).join("");
   filterCards();
 }
 function clearOutput(){$("result").style.display="none";$("error").style.display="none"}
 function drawForm(){
   const t=tools[current];
+  $("form").style.display="";const pad=current==="basic"||current==="scientific";$("calc").style.display=pad?"none":"";
+  if(pad)$("info").replaceChildren();else info(current);
   $("modalTitle").textContent=L(...t.name);
   $("fields").innerHTML=t.form()+(t.note?`<p class="note" style="margin:0 0 12px">${L(...t.note)}</p>`:"");
 }
 /* each calculator has its own link: index.html#bmi */
 function route(){
   const key=location.hash.slice(1);
+  if(Object.hasOwn(PAGES,key)){current=null;clearOutput();$("form").style.display="none";$("modalTitle").textContent=L(...PAGES[key]);info(key);$("modal").classList.add("show");return}
   if(!Object.hasOwn(tools,key)){current=null;$("modal").classList.remove("show");document.title="CalcWise - "+L("Free Calculators","حاسبات مجانية");return}
   current=key;clearOutput();drawForm();$("modal").classList.add("show");
   document.title=L(...tools[key].name)+" - CalcWise";
 }
-function closeModal(){history.replaceState(null,"",location.pathname+location.search);route()}
+function closeModal(){
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){location.hash=""}
+  current=null;$("modal").classList.remove("show");
+}
 function copy(value,button){
   const done=()=>button.textContent=L("Copied ✓","اتنسخ ✓");
   const old=()=>{const a=document.createElement("textarea");a.value=value;document.body.appendChild(a);a.select();
@@ -448,7 +573,7 @@ $("form").addEventListener("submit",e=>{
   try{showResult(tools[current].run())}
   catch(err){$("error").textContent=err.message;$("error").style.display="block"}
 });
-$("fields").addEventListener("click",e=>{if(e.target.id==="add")$("courses").insertAdjacentHTML("beforeend",courseRow())});
+$("fields").addEventListener("click",e=>{const k=e.target.dataset.k;if(k)current==="scientific"?pressSci(k,e.target):press(k);if(e.target.id==="add")$("courses").insertAdjacentHTML("beforeend",courseRow())});
 $("fields").addEventListener("change",e=>{if(e.target.id==="dir"){tools.hijri.mode=e.target.value;clearOutput();drawForm()}});
 $("fields").addEventListener("input",clearOutput);
 $("grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)location.hash=c.dataset.key});
@@ -457,8 +582,10 @@ $("search").addEventListener("input",filterCards);
 $("lang").addEventListener("click",()=>{lang=L("ar","en");try{localStorage.setItem("lang",lang)}catch(e){}render();route()});
 $("close").addEventListener("click",closeModal);
 $("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&current)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("modal").classList.contains("show"))closeModal()});
 window.addEventListener("hashchange",route);
+/* previews that load the page as srcdoc would leave it on a plain #link */
+$("pages").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();location.hash=a.getAttribute("href")});
 $("year").textContent=new Date().getFullYear();
 render();route();
 </script>
