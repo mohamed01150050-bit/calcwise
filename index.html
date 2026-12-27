@@ -274,69 +274,80 @@ const tools = {
 };
 let current="";
 const modal=document.getElementById("modal");
+
 function openModal(key){
   current=key;
   const t=tools[key];
   document.getElementById("modalTitle").textContent=t.title;
   document.getElementById("result").style.display="none";
-  document.getElementById("fields").innerHTML=t.fields.map(f=>
-    `<label>${f[1]}<input id="${f[0]}" type="${f[2]}" ${f[2]==="number"?'step="any"':''} placeholder="${f[2]==="text"?"e.g. 10, 20, 30":""}"></label>`
-  ).join("");
+
+  if(key==="age"){
+    const today=new Date();
+    const year=today.getFullYear();
+    const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+    document.getElementById("fields").innerHTML=`
+      <label>Day
+        <select id="birthDay">
+          <option value="">Choose day</option>
+          ${Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("")}
+        </select>
+      </label>
+      <label>Month
+        <select id="birthMonth">
+          <option value="">Choose month</option>
+          ${months.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("")}
+        </select>
+      </label>
+      <label>Year
+        <select id="birthYear">
+          <option value="">Choose year</option>
+          ${Array.from({length:year-1899},(_,i)=>year-i).map(y=>`<option value="${y}">${y}</option>`).join("")}
+        </select>
+      </label>`;
+  }else{
+    document.getElementById("fields").innerHTML=t.fields.map(f=>
+      `<label>${f[1]}<input id="${f[0]}" type="${f[2]}" ${f[2]==="number"?'step="any"':''} placeholder="${f[2]==="text"?"e.g. 10, 20, 30":""}"></label>`
+    ).join("");
+  }
   modal.classList.add("show");
 }
+
 function closeModal(){modal.classList.remove("show")}
+
 function calculate(){
   try{
-    const vals=tools[current].fields.map(f=>{
-      const el=document.getElementById(f[0]);
-      if(!el.value.trim())throw Error("Please fill in all fields.");
-      if(f[2]==="number"){
-        const n=Number(el.value);
-        if(!Number.isFinite(n)||n<0)throw Error("Enter a valid non-negative number.");
-        return n;
-      }
-      return el.value;
-    });
+    let vals;
+
+    if(current==="age"){
+      const day=Number(document.getElementById("birthDay").value);
+      const month=Number(document.getElementById("birthMonth").value);
+      const year=Number(document.getElementById("birthYear").value);
+
+      if(!day||!month||!year)throw Error("Please choose day, month and year.");
+
+      const d=new Date(year,month-1,day);
+      const now=new Date();
+
+      if(d.getFullYear()!==year||d.getMonth()!==month-1||d.getDate()!==day||d>now)
+        throw Error("Enter a valid date in the past.");
+
+      vals=[`${year}-${String(month).padStart(2,"0")}-${String(day).padStart(2,"0")}`];
+    }else{
+      vals=tools[current].fields.map(f=>{
+        const el=document.getElementById(f[0]);
+        if(!el.value.trim())throw Error("Please fill in all fields.");
+        if(f[2]==="number"){
+          const n=Number(el.value);
+          if(!Number.isFinite(n)||n<0)throw Error("Enter a valid non-negative number.");
+          return n;
+        }
+        return el.value;
+      });
+    }
+
     const answer=tools[current].run(vals);
     const box=document.getElementById("result");
     box.innerHTML=`<small>Your result</small><strong>${answer}</strong>`;
     box.style.display="block";
   }catch(e){alert(e.message||"Something went wrong.")}
 }
-document.querySelectorAll(".card").forEach(card=>{
-  card.addEventListener("click",()=>{
-    const name=card.dataset.name;
-    const key=Object.keys(tools).find(k=>tools[k].title.toLowerCase()===name);
-    if(key)openModal(key);
-  });
-});
-function filterCards(){
-  const q=document.getElementById("search").value.toLowerCase().trim();
-  let count=0;
-  document.querySelectorAll(".card").forEach(card=>{
-    const show=card.dataset.name.includes(q)||card.textContent.toLowerCase().includes(q);
-    card.style.display=show?"block":"none";
-    if(show)count++;
-  });
-  document.getElementById("empty").style.display=count?"none":"block";
-}
-document.getElementById("search").addEventListener("input",filterCards);
-document.querySelectorAll(".filter").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
-    btn.classList.add("active");
-    let count=0;
-    document.querySelectorAll(".card").forEach(card=>{
-      const show=btn.dataset.category==="all"||card.dataset.category===btn.dataset.category;
-      card.style.display=show?"block":"none";
-      if(show)count++;
-    });
-    document.getElementById("search").value="";
-    document.getElementById("empty").style.display=count?"none":"block";
-  });
-});
-document.getElementById("year").textContent=new Date().getFullYear();
-modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
-</script>
-</body>
-</html>
