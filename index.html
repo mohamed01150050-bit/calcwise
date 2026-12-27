@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -319,7 +318,7 @@ const tools={
         birth.getFullYear()!==year ||
         birth.getMonth()!==month-1 ||
         birth.getDate()!==day ||
-        birth>now
+        birth>now || year<1900
       )throw Error("Please enter a valid date in the past.");
 
       let y=now.getFullYear()-year;
@@ -358,10 +357,16 @@ const tools={
         mile:1609.344
       };
       const result=v[0]*units[v[1]]/units[v[2]];
-      return `${result.toFixed(6)} ${v[2]}`;
+      return `${v[0]} ${v[1]} = ${Number(result.toFixed(6))} ${v[2]}`;
     }
   }
 };
+
+function toEnglishDigits(s){
+  return s.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632)
+          .replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776)
+          .replace(/٫/g,".").replace(/[،]/g,",").trim();
+}
 
 function openModal(key){
   const t=tools[key];
@@ -383,17 +388,12 @@ function openModal(key){
         months+=`<option value="${i+1}">${name}</option>`;
       });
 
-      let years="";
-      for(let i=currentYear;i>=1900;i--){
-        years+=`<option value="${i}">${i}</option>`;
-      }
-
       return `
         <label>Date of birth</label>
         <div class="date-row">
           <select id="birthDay"><option value="">Day</option>${days}</select>
           <select id="birthMonth"><option value="">Month</option>${months}</select>
-          <select id="birthYear"><option value="">Year</option>${years}</select>
+          <input id="birthYear" type="text" inputmode="numeric" maxlength="4" placeholder="Year">
         </div>`;
     }
 
@@ -401,10 +401,10 @@ function openModal(key){
       const options=f[0]==="from" || f[0]==="to"
         ? ["mm","cm","m","km","inch","foot","yard","mile"]
         : [];
-      return `<label>${f[1]}<select id="${f[0]}">${options.map(x=>`<option value="${x}">${x}</option>`).join("")}</select></label>`;
+      return `<label>${f[1]}<select id="${f[0]}">${options.map(x=>`<option value="${x}" ${x===(f[0]==="from"?"m":"cm")?"selected":""}>${x}</option>`).join("")}</select></label>`;
     }
 
-    return `<label>${f[1]}<input id="${f[0]}" type="${f[2]}" ${f[2]==="number"?'step="any" min="0"':""} placeholder="${f[2]==="text"?"e.g. 10, 20, 30":""}"></label>`;
+    return `<label>${f[1]}<input id="${f[0]}" type="text" ${f[2]==="number"?'inputmode="decimal"':""} placeholder="${f[2]==="text"?"e.g. 10, 20, 30":""}"></label>`;
   }).join("");
 
   modal.dataset.current=key;
@@ -425,7 +425,7 @@ function calculate(){
       vals=[
         document.getElementById("birthDay").value,
         document.getElementById("birthMonth").value,
-        document.getElementById("birthYear").value
+        toEnglishDigits(document.getElementById("birthYear").value)
       ];
       if(vals.some(x=>!x))throw Error("Please select day, month and year.");
     }else{
@@ -433,11 +433,11 @@ function calculate(){
         const el=document.getElementById(f[0]);
         if(!el.value.trim())throw Error("Please fill in all fields.");
         if(f[2]==="number"){
-          const n=Number(el.value);
+          const n=Number(toEnglishDigits(el.value));
           if(!Number.isFinite(n)||n<0)throw Error("Enter a valid non-negative number.");
           return n;
         }
-        return el.value;
+        return toEnglishDigits(el.value);
       });
     }
 
